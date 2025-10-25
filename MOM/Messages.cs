@@ -20,6 +20,9 @@ namespace MOM
         public static string loan_add_success = "Loan Successful! Loan Number is ";
         public static string loan_add_fail = "Loan fail!!!";
 
+        public static string topuploan_add_success = "Topup Loan Successful!";
+        public static string topuploan_add_fail = "Topup Loan fail!!!";
+
         public static string loan_collect_success = "Collection Succeed";
         public static string loan_collect_fail = "Collection fail!!!";
 
@@ -27,8 +30,8 @@ namespace MOM
         public static string loan_partial_collect_success = "Partial Collection Succeed for Loan Number ";
         public static string loan_partial_collect_fail = "Partial Collection Failed";
 
-        public static string loan_uncollect_success = "Uncollection Succeed";
-        public static string loan_uncollect_fail = "Uncollection fail!!!";
+        public static string loan_uncollect_success = "Cancel loan Succeed";
+        public static string loan_uncollect_fail = "Cancel loan fail! Try again.";
 
         public static string loan_delete_success = "Loan Deleted.";
         public static string loan_delete_fail = "Delete fail!!!";

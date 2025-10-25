@@ -67,6 +67,7 @@
             // 
             // btnAddLoan
             // 
+            this.btnAddLoan.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAddLoan.Location = new System.Drawing.Point(26, 27);
             this.btnAddLoan.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnAddLoan.Name = "btnAddLoan";
@@ -89,7 +90,8 @@
             // 
             // btnSearchLoan
             // 
-            this.btnSearchLoan.Location = new System.Drawing.Point(377, 27);
+            this.btnSearchLoan.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSearchLoan.Location = new System.Drawing.Point(379, 27);
             this.btnSearchLoan.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnSearchLoan.Name = "btnSearchLoan";
             this.btnSearchLoan.Size = new System.Drawing.Size(124, 78);
@@ -100,12 +102,13 @@
             // 
             // btnUncollected
             // 
-            this.btnUncollected.Location = new System.Drawing.Point(201, 27);
+            this.btnUncollected.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnUncollected.Location = new System.Drawing.Point(190, 27);
             this.btnUncollected.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnUncollected.Name = "btnUncollected";
-            this.btnUncollected.Size = new System.Drawing.Size(124, 78);
+            this.btnUncollected.Size = new System.Drawing.Size(149, 78);
             this.btnUncollected.TabIndex = 5;
-            this.btnUncollected.Text = "Pending Collections";
+            this.btnUncollected.Text = "Pending Returns";
             this.btnUncollected.UseVisualStyleBackColor = true;
             this.btnUncollected.Click += new System.EventHandler(this.btnUncollected_Click);
             // 
@@ -115,6 +118,7 @@
             this.groupBox1.Controls.Add(this.btnSearchLoan);
             this.groupBox1.Controls.Add(this.btnUncollected);
             this.groupBox1.Controls.Add(this.btnAddLoan);
+            this.groupBox1.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox1.Location = new System.Drawing.Point(12, 12);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(699, 120);
@@ -124,6 +128,7 @@
             // 
             // btnReport
             // 
+            this.btnReport.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnReport.Location = new System.Drawing.Point(546, 27);
             this.btnReport.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnReport.Name = "btnReport";
@@ -137,6 +142,7 @@
             // 
             this.groupBox2.Controls.Add(this.btnNewCustomer);
             this.groupBox2.Controls.Add(this.btnEditCustomer);
+            this.groupBox2.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox2.Location = new System.Drawing.Point(12, 156);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(350, 120);
@@ -147,6 +153,7 @@
             // groupBox3
             // 
             this.groupBox3.Controls.Add(this.btnRate);
+            this.groupBox3.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox3.Location = new System.Drawing.Point(12, 304);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(176, 120);

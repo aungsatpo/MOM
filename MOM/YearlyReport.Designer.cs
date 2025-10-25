@@ -42,6 +42,7 @@
             // 
             this.YEARLYBindingSource.DataMember = "YEARLY";
             this.YEARLYBindingSource.DataSource = this.ReportDataSet;
+            this.YEARLYBindingSource.CurrentChanged += new System.EventHandler(this.YEARLYBindingSource_CurrentChanged);
             // 
             // ReportDataSet
             // 

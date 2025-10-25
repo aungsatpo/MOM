@@ -29,6 +29,9 @@ namespace MOM
             loanMgr = new Loan_Manager();
             rateProvider = new RATE_provider();
             loanProvider = new LOAN_provider();
+
+            //set current date, but check with mum on this; would suggest to start from last year? 
+            dtpStartDate.Value = DateTime.Now;
         }
 
         private void loadCustomer()
@@ -94,6 +97,11 @@ namespace MOM
             Collection f = new Collection(l);
             f.ShowDialog();
             searchRecord();
+        }
+
+        private void dtpStartDate_ValueChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

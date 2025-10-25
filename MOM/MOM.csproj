@@ -113,6 +113,17 @@
       <DependentUpon>Collection.cs</DependentUpon>
     </Compile>
     <Compile Include="Common.cs" />
+    <Compile Include="MOMDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MOMDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="TopupLoan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TopupLoan.Designer.cs">
+      <DependentUpon>TopupLoan.cs</DependentUpon>
+    </Compile>
     <Compile Include="Customer.cs" />
     <Compile Include="Customer_Manager.cs" />
     <Compile Include="CUSTOMER_provider.cs" />
@@ -141,11 +152,6 @@
     <Compile Include="MOMDataSet.cs">
       <DependentUpon>MOMDataSet.xsd</DependentUpon>
       <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="MOMDataSet.Designer.cs">
-      <DependentUpon>MOMDataSet.xsd</DependentUpon>
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="MonthlyReport.cs">
       <SubType>Form</SubType>
@@ -223,6 +229,9 @@
     <EmbeddedResource Include="Collection.resx">
       <DependentUpon>Collection.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="TopupLoan.resx">
+      <DependentUpon>TopupLoan.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="EditCustomer.resx">
       <DependentUpon>EditCustomer.cs</DependentUpon>
     </EmbeddedResource>
@@ -281,8 +290,8 @@
     </None>
     <None Include="MOMDataSet.xsd">
       <Generator>MSDataSetGenerator</Generator>
-      <LastGenOutput>MOMDataSet.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>MOMDataSet.Designer.cs</LastGenOutput>
     </None>
     <None Include="MOMDataSet.xss">
       <DependentUpon>MOMDataSet.xsd</DependentUpon>
