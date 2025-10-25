@@ -91,14 +91,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="MOM.exe" size="1116672">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="MOM.exe" size="1126912">
       <assemblyIdentity name="MOM" version="1.0.0.0" language="neutral" processorArchitecture="x86" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>btbBUZ1NMsy8caxSR35vfYxitAc=</dsig:DigestValue>
+        <dsig:DigestValue>geRKpoufqRlH8itN+6X6ytiCCT0=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -132,13 +132,13 @@
       <dsig:DigestValue>e2qmMG43hiAfUBag5GAps4Q4+W4=</dsig:DigestValue>
     </hash>
   </file>
-  <file name="MOM.exe.config" size="383">
+  <file name="MOM.exe.config" size="384">
     <hash>
       <dsig:Transforms>
         <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-      <dsig:DigestValue>VHh1/KNcdspGKDqwSA2DL4xoIW8=</dsig:DigestValue>
+      <dsig:DigestValue>4lMHXnCyC5oyr3hblwDZA/mfQgE=</dsig:DigestValue>
     </hash>
   </file>
 </asmv1:assembly>

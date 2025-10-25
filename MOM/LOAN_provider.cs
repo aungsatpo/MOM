@@ -11,11 +11,13 @@ namespace MOM
     {
         private MOMDataSet loan;
         private MOMDataSetTableAdapters.LOANTableAdapter loanAdapter;
+        private MOMDataSetTableAdapters.TOPUP_LOANSTableAdapter topupLoanAdapter;
 
         public LOAN_provider()
         {
             loan = new MOMDataSet();
             loanAdapter = new MOMDataSetTableAdapters.LOANTableAdapter();
+            topupLoanAdapter = new MOMDataSetTableAdapters.TOPUP_LOANSTableAdapter();
         }
 
         public MOMDataSet.LOANDataTable getAllLoan()
@@ -59,10 +61,37 @@ namespace MOM
             //return SQLHelper.ExecuteNonQuery(commandText, commandType, param);
         }
 
+        //public string addTopupLoan(MOMDataSet.TOPUP_LOANSRow row)
+        //{
+        //    try
+        //    {
+        //        if (topupLoanAdapter.Insert(row.LOAN_NO, row.ITEM_NAME, row.LOAN_AMOUNT, row.LOAN_RATE, row.START_DATE, 
+        //            row.CREATE_DT, row.UPDATE_DT) == 1)
+        //            return Messages.topuploan_add_success;
+        //        else return Messages.topuploan_add_fail;
+        //    }
+
+        //    catch (SqlCeException ex)
+        //    {
+        //        return ex.Message;
+        //    }
+
+        //}
+
         public MOMDataSet.LOANRow getLoanByLoanNo(long p1)
         {
             return loanAdapter.getLoanByLOAN_NO(p1)[0];
         }
+
+        //public List<MOMDataSet.TOPUP_LOANSRow> getTopupLoansByLoanNo(long p1)
+        //{   
+        //    List<MOMDataSet.TOPUP_LOANSRow> items = new List<MOMDataSet.TOPUP_LOANSRow>();
+        //    foreach (var item in topupLoanAdapter.getTopupLoansByLOAN_NO(p1).Rows)
+        //    {
+        //        items.Add((MOMDataSet.TOPUP_LOANSRow)item);
+        //    }
+        //    return items;
+        //}
 
         public string collectLoan(long loan_no, string itemName, DateTime endDate, decimal totalInterest)
         {

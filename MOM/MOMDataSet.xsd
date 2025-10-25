@@ -2,11 +2,9 @@
 <xs:schema id="MOMDataSet" targetNamespace="http://tempuri.org/MOMDataSet.xsd" xmlns:mstns="http://tempuri.org/MOMDataSet.xsd" xmlns="http://tempuri.org/MOMDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
   <xs:annotation>
     <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
-      <DataSource DefaultConnectionIndex="2" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="3" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
         <Connections>
           <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="MOMConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="MOMConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.MOM.Properties.Settings.GlobalReference.Default.MOMConnectionString" Provider="Microsoft.SqlServerCe.Client.3.5" />
-          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="MOMConnectionString1" IsAppSettingsProperty="true" Modifier="Assembly" Name="MOMConnectionString1 (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.MOM.Properties.Settings.GlobalReference.Default.MOMConnectionString1" Provider="Microsoft.SqlServerCe.Client.3.5" />
-          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="MOMConnectionString2" IsAppSettingsProperty="true" Modifier="Assembly" Name="MOMConnectionString2 (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.MOM.Properties.Settings.GlobalReference.Default.MOMConnectionString2" Provider="Microsoft.SqlServerCe.Client.3.5" />
         </Connections>
         <Tables>
           <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="RATETableAdapter" GeneratorDataComponentClassName="RATETableAdapter" Name="RATE" UserDataComponentName="RATETableAdapter">
@@ -180,7 +178,8 @@ VALUES        (@item_name,@loan_amount,@loan_rate,@start_date,@cust_no,@remarks,
               <DbSource ConnectionRef="MOMConnectionString (Settings)" DbObjectName="LOAN" DbObjectType="Table" GenerateMethods="Get" GenerateShortCommands="true" GeneratorGetMethodName="getUncollected" GetMethodModifier="Public" GetMethodName="getUncollected" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="getUncollected" UserSourceName="getUncollected">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="true">
-                    <CommandText>SELECT ACT_IND, CREATE_DT, CUST_NO, END_DATE, INTEREST, ITEM_NAME, LOAN_AMOUNT, LOAN_NO, LOAN_RATE, REMARKS, START_DATE, UPDATE_DT FROM LOAN</CommandText>
+                    <CommandText>SELECT ACT_IND, CREATE_DT, CUST_NO, END_DATE, INTEREST, ITEM_NAME, LOAN_AMOUNT, LOAN_NO, LOAN_RATE, REMARKS, START_DATE, UPDATE_DT FROM LOAN
+ORDER BY LOAN_NO</CommandText>
                     <Parameters />
                   </DbCommand>
                 </SelectCommand>
@@ -240,7 +239,7 @@ VALUES        (@item_name,@loan_amount,@loan_rate,@start_date,@cust_no,@remarks,
               <Mapping SourceColumn="REMARKS" DataSetColumn="REMARKS" />
             </Mappings>
             <Sources>
-              <DbSource ConnectionRef="MOMConnectionString (Settings)" DbObjectType="Unknown" GenerateMethods="Get" GenerateShortCommands="true" GeneratorGetMethodName="getLoanBySearch" GetMethodModifier="Public" GetMethodName="getLoanBySearch" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="getLoanBySearch" UserSourceName="getLoanBySearch">
+              <DbSource ConnectionRef="MOMConnectionString (Settings)" DbObjectName="CUSTOMER" DbObjectType="Table" GenerateMethods="Get" GenerateShortCommands="true" GeneratorGetMethodName="getLoanBySearch" GetMethodModifier="Public" GetMethodName="getLoanBySearch" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="getLoanBySearch" UserSourceName="getLoanBySearch">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="true">
                     <CommandText>SELECT        l.LOAN_NO, l.ITEM_NAME, l.LOAN_AMOUNT, l.LOAN_RATE, CONVERT(NVARCHAR(20), l.START_DATE, 106) AS START_DATE, c.CUST_NAME, l.REMARKS
@@ -260,7 +259,8 @@ WHERE        (l.LOAN_NO = @loan_no) OR
               <DbSource ConnectionRef="MOMConnectionString (Settings)" DbObjectType="Unknown" GenerateMethods="Get" GenerateShortCommands="true" GeneratorGetMethodName="getUncollected" GetMethodModifier="Public" GetMethodName="getUncollected" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="getUncollected" UserSourceName="getUncollected">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="true">
-                    <CommandText>SELECT LOAN_NO, ITEM_NAME, CAST(LOAN_AMOUNT AS money), LOAN_RATE, CONVERT(NVARCHAR(20), START_DATE, 106) as START_DATE, c.CUST_NAME, REMARKS FROM LOAN l left outer join CUSTOMER c ON l.cust_no = c.cust_no WHERE l.end_date is null and l.act_ind = 'Y'</CommandText>
+                    <CommandText>SELECT LOAN_NO, ITEM_NAME, CAST(LOAN_AMOUNT AS money) as LOAN_AMOUNT, LOAN_RATE, CONVERT(NVARCHAR(20), START_DATE, 106) as START_DATE, c.CUST_NAME, REMARKS FROM LOAN l left outer join CUSTOMER c ON l.cust_no = c.cust_no WHERE l.end_date is null and l.act_ind = 'Y'
+ORDER BY l.start_date</CommandText>
                     <Parameters />
                   </DbCommand>
                 </SelectCommand>
@@ -345,7 +345,7 @@ WHERE        (l.LOAN_NO = @loan_no) OR
   <xs:element name="MOMDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="True" msprop:Generator_DataSetName="MOMDataSet" msprop:Generator_UserDSName="MOMDataSet">
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element name="RATE" msprop:Generator_TableClassName="RATEDataTable" msprop:Generator_TableVarName="tableRATE" msprop:Generator_TablePropName="RATE" msprop:Generator_RowDeletingName="RATERowDeleting" msprop:Generator_RowChangingName="RATERowChanging" msprop:Generator_RowEvHandlerName="RATERowChangeEventHandler" msprop:Generator_RowDeletedName="RATERowDeleted" msprop:Generator_UserTableName="RATE" msprop:Generator_RowChangedName="RATERowChanged" msprop:Generator_RowEvArgName="RATERowChangeEvent" msprop:Generator_RowClassName="RATERow">
+        <xs:element name="RATE" msprop:Generator_TableClassName="RATEDataTable" msprop:Generator_TableVarName="tableRATE" msprop:Generator_RowChangedName="RATERowChanged" msprop:Generator_TablePropName="RATE" msprop:Generator_RowDeletingName="RATERowDeleting" msprop:Generator_RowChangingName="RATERowChanging" msprop:Generator_RowEvHandlerName="RATERowChangeEventHandler" msprop:Generator_RowDeletedName="RATERowDeleted" msprop:Generator_RowClassName="RATERow" msprop:Generator_UserTableName="RATE" msprop:Generator_RowEvArgName="RATERowChangeEvent">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="RATE_NO" msdata:ReadOnly="true" msdata:AutoIncrement="true" msdata:AutoIncrementSeed="-1" msdata:AutoIncrementStep="-1" msprop:Generator_ColumnVarNameInTable="columnRATE_NO" msprop:Generator_ColumnPropNameInRow="RATE_NO" msprop:Generator_ColumnPropNameInTable="RATE_NOColumn" msprop:Generator_UserColumnName="RATE_NO" type="xs:long" />
@@ -363,7 +363,7 @@ WHERE        (l.LOAN_NO = @loan_no) OR
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="LOAN" msprop:Generator_TableClassName="LOANDataTable" msprop:Generator_TableVarName="tableLOAN" msprop:Generator_RowChangedName="LOANRowChanged" msprop:Generator_TablePropName="LOAN" msprop:Generator_RowDeletingName="LOANRowDeleting" msprop:Generator_RowChangingName="LOANRowChanging" msprop:Generator_RowEvHandlerName="LOANRowChangeEventHandler" msprop:Generator_RowDeletedName="LOANRowDeleted" msprop:Generator_RowClassName="LOANRow" msprop:Generator_UserTableName="LOAN" msprop:Generator_RowEvArgName="LOANRowChangeEvent">
+        <xs:element name="LOAN" msprop:Generator_TableClassName="LOANDataTable" msprop:Generator_TableVarName="tableLOAN" msprop:Generator_TablePropName="LOAN" msprop:Generator_RowDeletingName="LOANRowDeleting" msprop:Generator_RowChangingName="LOANRowChanging" msprop:Generator_RowEvHandlerName="LOANRowChangeEventHandler" msprop:Generator_RowDeletedName="LOANRowDeleted" msprop:Generator_UserTableName="LOAN" msprop:Generator_RowChangedName="LOANRowChanged" msprop:Generator_RowEvArgName="LOANRowChangeEvent" msprop:Generator_RowClassName="LOANRow">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="LOAN_NO" msdata:ReadOnly="true" msdata:AutoIncrement="true" msdata:AutoIncrementSeed="-1" msdata:AutoIncrementStep="-1" msprop:Generator_ColumnVarNameInTable="columnLOAN_NO" msprop:Generator_ColumnPropNameInRow="LOAN_NO" msprop:Generator_ColumnPropNameInTable="LOAN_NOColumn" msprop:Generator_UserColumnName="LOAN_NO" type="xs:long" />
@@ -399,7 +399,7 @@ WHERE        (l.LOAN_NO = @loan_no) OR
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="LOAN_CUSTOMER" msprop:Generator_TableClassName="LOAN_CUSTOMERDataTable" msprop:Generator_TableVarName="tableLOAN_CUSTOMER" msprop:Generator_RowChangedName="LOAN_CUSTOMERRowChanged" msprop:Generator_TablePropName="LOAN_CUSTOMER" msprop:Generator_RowDeletingName="LOAN_CUSTOMERRowDeleting" msprop:Generator_RowChangingName="LOAN_CUSTOMERRowChanging" msprop:Generator_RowEvHandlerName="LOAN_CUSTOMERRowChangeEventHandler" msprop:Generator_RowDeletedName="LOAN_CUSTOMERRowDeleted" msprop:Generator_RowClassName="LOAN_CUSTOMERRow" msprop:Generator_UserTableName="LOAN_CUSTOMER" msprop:Generator_RowEvArgName="LOAN_CUSTOMERRowChangeEvent">
+        <xs:element name="LOAN_CUSTOMER" msprop:Generator_TableClassName="LOAN_CUSTOMERDataTable" msprop:Generator_TableVarName="tableLOAN_CUSTOMER" msprop:Generator_TablePropName="LOAN_CUSTOMER" msprop:Generator_RowDeletingName="LOAN_CUSTOMERRowDeleting" msprop:Generator_RowChangingName="LOAN_CUSTOMERRowChanging" msprop:Generator_RowEvHandlerName="LOAN_CUSTOMERRowChangeEventHandler" msprop:Generator_RowDeletedName="LOAN_CUSTOMERRowDeleted" msprop:Generator_UserTableName="LOAN_CUSTOMER" msprop:Generator_RowChangedName="LOAN_CUSTOMERRowChanged" msprop:Generator_RowEvArgName="LOAN_CUSTOMERRowChangeEvent" msprop:Generator_RowClassName="LOAN_CUSTOMERRow">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="LOAN_NO" msdata:ReadOnly="true" msdata:AutoIncrement="true" msdata:AutoIncrementSeed="-1" msdata:AutoIncrementStep="-1" msprop:Generator_ColumnVarNameInTable="columnLOAN_NO" msprop:Generator_ColumnPropNameInRow="LOAN_NO" msprop:Generator_ColumnPropNameInTable="LOAN_NOColumn" msprop:Generator_UserColumnName="LOAN_NO" type="xs:long" />
@@ -424,7 +424,7 @@ WHERE        (l.LOAN_NO = @loan_no) OR
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="CUSTOMER" msprop:Generator_TableClassName="CUSTOMERDataTable" msprop:Generator_TableVarName="tableCUSTOMER" msprop:Generator_RowChangedName="CUSTOMERRowChanged" msprop:Generator_TablePropName="CUSTOMER" msprop:Generator_RowDeletingName="CUSTOMERRowDeleting" msprop:Generator_RowChangingName="CUSTOMERRowChanging" msprop:Generator_RowEvHandlerName="CUSTOMERRowChangeEventHandler" msprop:Generator_RowDeletedName="CUSTOMERRowDeleted" msprop:Generator_RowClassName="CUSTOMERRow" msprop:Generator_UserTableName="CUSTOMER" msprop:Generator_RowEvArgName="CUSTOMERRowChangeEvent">
+        <xs:element name="CUSTOMER" msprop:Generator_TableClassName="CUSTOMERDataTable" msprop:Generator_TableVarName="tableCUSTOMER" msprop:Generator_TablePropName="CUSTOMER" msprop:Generator_RowDeletingName="CUSTOMERRowDeleting" msprop:Generator_RowChangingName="CUSTOMERRowChanging" msprop:Generator_RowEvHandlerName="CUSTOMERRowChangeEventHandler" msprop:Generator_RowDeletedName="CUSTOMERRowDeleted" msprop:Generator_UserTableName="CUSTOMER" msprop:Generator_RowChangedName="CUSTOMERRowChanged" msprop:Generator_RowEvArgName="CUSTOMERRowChangeEvent" msprop:Generator_RowClassName="CUSTOMERRow">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="CUST_NO" msdata:ReadOnly="true" msdata:AutoIncrement="true" msdata:AutoIncrementSeed="-1" msdata:AutoIncrementStep="-1" msprop:Generator_ColumnVarNameInTable="columnCUST_NO" msprop:Generator_ColumnPropNameInRow="CUST_NO" msprop:Generator_ColumnPropNameInTable="CUST_NOColumn" msprop:Generator_UserColumnName="CUST_NO" type="xs:long" />
@@ -477,7 +477,7 @@ WHERE        (l.LOAN_NO = @loan_no) OR
       <xs:selector xpath=".//mstns:CUSTOMER" />
       <xs:field xpath="mstns:CUST_NO" />
     </xs:unique>
-    <xs:keyref name="FK_CUSTOMER_LOAN" refer="CUSTOMER_Constraint1" msprop:rel_Generator_UserChildTable="LOAN" msprop:rel_Generator_ChildPropName="GetLOANRows" msprop:rel_Generator_UserRelationName="FK_CUSTOMER_LOAN" msprop:rel_Generator_ParentPropName="CUSTOMERRow" msprop:rel_Generator_RelationVarName="relationFK_CUSTOMER_LOAN" msprop:rel_Generator_UserParentTable="CUSTOMER" msdata:AcceptRejectRule="Cascade">
+    <xs:keyref name="FK_CUSTOMER_LOAN" refer="CUSTOMER_Constraint1" msprop:rel_Generator_UserChildTable="LOAN" msprop:rel_Generator_ChildPropName="GetLOANRows" msprop:rel_Generator_UserRelationName="FK_CUSTOMER_LOAN" msprop:rel_Generator_RelationVarName="relationFK_CUSTOMER_LOAN" msprop:rel_Generator_UserParentTable="CUSTOMER" msprop:rel_Generator_ParentPropName="CUSTOMERRow" msdata:AcceptRejectRule="Cascade">
       <xs:selector xpath=".//mstns:LOAN" />
       <xs:field xpath="mstns:CUST_NO" />
     </xs:keyref>

@@ -54,7 +54,7 @@ namespace MOM
             ddlCustomer.SelectedIndex = 0;
             txtCustNo.Text = row.CUST_NO.ToString();
 
-            txtLoanAmount.Text = row.LOAN_AMOUNT.ToString("C");
+            txtLoanAmount.Text = Common.decimal2string(row.LOAN_AMOUNT);
             txtLoanRate.Text = row.LOAN_RATE.ToString();
             dtpStartDate.Value = row.START_DATE;
 
@@ -163,7 +163,7 @@ namespace MOM
             double amount = 0.0d;
             if (Double.TryParse(txtLoanAmount.Text, NumberStyles.Currency, null, out amount))
             {
-                txtLoanAmount.Text = amount.ToString("C");
+                txtLoanAmount.Text = Common.double2string(amount);
             }
             else
             {

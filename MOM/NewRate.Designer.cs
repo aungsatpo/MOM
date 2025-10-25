@@ -40,6 +40,7 @@
             // 
             // btnSave
             // 
+            this.btnSave.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSave.Location = new System.Drawing.Point(91, 286);
             this.btnSave.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnSave.Name = "btnSave";
@@ -52,55 +53,60 @@
             // label2
             // 
             this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.Location = new System.Drawing.Point(13, 37);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(113, 20);
+            this.label2.Size = new System.Drawing.Size(112, 23);
             this.label2.TabIndex = 2;
             this.label2.Text = "Current Rate";
             // 
             // label3
             // 
             this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.Location = new System.Drawing.Point(13, 95);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(87, 20);
+            this.label3.Size = new System.Drawing.Size(88, 23);
             this.label3.TabIndex = 3;
             this.label3.Text = "New Rate";
             // 
             // label4
             // 
             this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.Location = new System.Drawing.Point(13, 162);
             this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(80, 20);
+            this.label4.Size = new System.Drawing.Size(79, 23);
             this.label4.TabIndex = 4;
             this.label4.Text = "Remarks";
             // 
             // txtCurrentRate
             // 
-            this.txtCurrentRate.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtCurrentRate.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCurrentRate.Location = new System.Drawing.Point(193, 32);
             this.txtCurrentRate.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtCurrentRate.Name = "txtCurrentRate";
             this.txtCurrentRate.ReadOnly = true;
-            this.txtCurrentRate.Size = new System.Drawing.Size(320, 26);
+            this.txtCurrentRate.Size = new System.Drawing.Size(320, 30);
             this.txtCurrentRate.TabIndex = 6;
             // 
             // txtNewRate
             // 
+            this.txtNewRate.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtNewRate.Location = new System.Drawing.Point(193, 90);
             this.txtNewRate.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtNewRate.MaxLength = 10;
             this.txtNewRate.Name = "txtNewRate";
-            this.txtNewRate.Size = new System.Drawing.Size(320, 26);
+            this.txtNewRate.Size = new System.Drawing.Size(320, 30);
             this.txtNewRate.TabIndex = 1;
             this.txtNewRate.TextChanged += new System.EventHandler(this.txtNewRate_TextChanged);
             // 
             // txtRemarks
             // 
+            this.txtRemarks.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtRemarks.Location = new System.Drawing.Point(193, 152);
             this.txtRemarks.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtRemarks.MaxLength = 500;
@@ -111,6 +117,7 @@
             // 
             // btnClose
             // 
+            this.btnClose.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClose.Location = new System.Drawing.Point(293, 286);
             this.btnClose.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnClose.Name = "btnClose";

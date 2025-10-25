@@ -21,5 +21,10 @@ namespace MOM.Reports
             this.YEARLYTableAdapter.Fill(this.ReportDataSet.YEARLY);
             this.reportViewer1.RefreshReport();
         }
+
+        private void YEARLYBindingSource_CurrentChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -38,7 +38,7 @@ namespace MOM
             customerProvider = new CUSTOMER_provider();
 
             row = loanProvider.getLoanByLoanNo(loanNo);
-            
+            //topupLoans = loanProvider.getTopupLoansByLoanNo(loanNo);
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -106,6 +106,11 @@ namespace MOM
 
         private void Collection_Load(object sender, EventArgs e)
         {
+            reloadCollection();
+        }
+
+        private void reloadCollection()
+        {
             Boolean collected = false;
             Boolean unpaid = false;
 
@@ -132,11 +137,13 @@ namespace MOM
             {
                 unpaid = false;
             }
-            
+
 
             txtLoanNumber.Text = row.LOAN_NO.ToString();
             txtItemName.Text = row.ITEM_NAME;
-            txtLoanAmount.Text = row.LOAN_AMOUNT.ToString("C");
+
+
+            txtLoanAmount.Text = Common.decimal2string(row.LOAN_AMOUNT);
             originalLoanAmount = row.LOAN_AMOUNT;
             txtLoanRate.Text = row.LOAN_RATE.ToString();
             txtStartDate.Text = row.START_DATE.ToLongDateString();
@@ -165,24 +172,22 @@ namespace MOM
                 lblTotalDays.ForeColor = Color.Red;
                 lblTotalDays.Text = "This Loan was unpaid.";
             }
-            
-            
+
+
 
             if (collected)
-                txtTotalInterest.Text = row.INTEREST.ToString("C");
+                txtTotalInterest.Text = Common.decimal2string(row.INTEREST);
             else if (unpaid)
-                txtTotalInterest.Text = new decimal(0.00d).ToString("C");
+                txtTotalInterest.Text = Common.decimal2string(new decimal(0.00d));
             else
-                txtTotalInterest.Text = Common.calculateInterest(row.START_DATE, dtpEndDate.Value, row.LOAN_AMOUNT, row.LOAN_RATE).ToString("C");
-            
-
+                txtTotalInterest.Text = Common.decimal2string(Common.calculateInterest(row.IsINTERESTNull() ? new decimal() : row.INTEREST, row.START_DATE, dtpEndDate.Value, row.LOAN_AMOUNT, row.LOAN_RATE));
         }
 
         private void dtpEndDate_ValueChanged(object sender, EventArgs e)
         {
             isWrongDate();
             lblTotalDays.Text = refreshTotalDays();
-            txtTotalInterest.Text = Common.calculateInterest(row.START_DATE, dtpEndDate.Value, Decimal.Parse(txtLoanAmount.Text, NumberStyles.Currency, null), row.LOAN_RATE).ToString("C");
+            txtTotalInterest.Text = Common.decimal2string(Common.calculateInterest(row.IsINTERESTNull() ? new decimal() : row.INTEREST, row.START_DATE, dtpEndDate.Value, Decimal.Parse(txtLoanAmount.Text, NumberStyles.Currency, null), row.LOAN_RATE));
         }
 
         private string refreshTotalDays()
@@ -234,7 +239,7 @@ namespace MOM
             
             if (decimal.TryParse(txtTotalInterest.Text, NumberStyles.Currency, null, out amount))
             {
-                txtTotalInterest.Text = amount.ToString("C");
+                txtTotalInterest.Text = Common.decimal2string(amount);
             }
             else
             {
@@ -249,7 +254,7 @@ namespace MOM
 
         private void btnUncollect_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Are you sure you want to unpaid this Loan?", "Confirmation", MessageBoxButtons.YesNo) == System.Windows.Forms.DialogResult.Yes)
+            if (MessageBox.Show("Are you sure you want to cancel this Loan?", "Confirmation", MessageBoxButtons.YesNo) == System.Windows.Forms.DialogResult.Yes)
             {
                 string result = loanProvider.uncollectLoan(row.LOAN_NO);
 
@@ -268,11 +273,12 @@ namespace MOM
 
             if (decimal.TryParse(txtLoanAmount.Text, NumberStyles.Currency, null, out amount))
             {
-                txtLoanAmount.Text = amount.ToString("C");
+                txtLoanAmount.Text = Common.decimal2string(amount);
+                //txtLoanAmount.Text = (amount - amount % 500).ToString("C").Replace(".00", "");
             }
             else
             {
-                txtLoanAmount.Text = originalLoanAmount.ToString("C");
+                txtLoanAmount.Text = Common.decimal2string(originalLoanAmount);
             }
 
             if (Decimal.Parse(txtLoanAmount.Text, NumberStyles.Currency, null) != originalLoanAmount)
@@ -280,7 +286,28 @@ namespace MOM
                 txtItemName.ReadOnly = false;
             }
 
-            txtTotalInterest.Text = Common.calculateInterest(row.START_DATE, dtpEndDate.Value, Decimal.Parse(txtLoanAmount.Text, NumberStyles.Currency, null), row.LOAN_RATE).ToString("C");
+            txtTotalInterest.Text = Common.decimal2string(Common.calculateInterest(row.IsINTERESTNull() ? new decimal() : row.INTEREST, row.START_DATE, dtpEndDate.Value, Decimal.Parse(txtLoanAmount.Text, NumberStyles.Currency, null), row.LOAN_RATE));
+        }
+
+        private void btnTopupLoan_Click(object sender, EventArgs e)
+        {
+            Common.lockButton(sender);
+            MOMDataSet.LOANDataTable dataTable = new MOMDataSet.LOANDataTable();
+            MOMDataSet.LOANRow updateRow = dataTable.NewLOANRow();
+            updateRow.LOAN_NO = row.LOAN_NO;
+            updateRow.CUST_NO = row.CUST_NO;
+            updateRow.ITEM_NAME = row.ITEM_NAME;
+            updateRow.LOAN_RATE = Double.Parse(txtLoanRate.Text);
+            updateRow.INTEREST = Decimal.Parse(txtTotalInterest.Text, NumberStyles.Currency, null);
+            updateRow.LOAN_AMOUNT = Decimal.Parse(txtLoanAmount.Text, NumberStyles.Currency, null);
+            updateRow.UPDATE_DT = DateTime.Now;
+
+            TopupLoan f = new TopupLoan(updateRow);
+            f.ShowDialog();
+            Common.unlockButton(sender);
+
+            //topupLoans = loanProvider.getTopupLoansByLoanNo(loanNo);
+            //reloadCollection();
         }
     }
 }

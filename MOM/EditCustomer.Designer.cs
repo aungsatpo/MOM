@@ -44,7 +44,7 @@
             // 
             // txtCustAddr
             // 
-            this.txtCustAddr.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtCustAddr.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCustAddr.Location = new System.Drawing.Point(193, 215);
             this.txtCustAddr.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtCustAddr.MaxLength = 500;
@@ -55,56 +55,60 @@
             // 
             // txtCustPhone
             // 
-            this.txtCustPhone.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtCustPhone.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCustPhone.Location = new System.Drawing.Point(193, 152);
             this.txtCustPhone.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtCustPhone.MaxLength = 30;
             this.txtCustPhone.Name = "txtCustPhone";
-            this.txtCustPhone.Size = new System.Drawing.Size(320, 26);
+            this.txtCustPhone.Size = new System.Drawing.Size(320, 30);
             this.txtCustPhone.TabIndex = 14;
             // 
             // txtCustName
             // 
-            this.txtCustName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtCustName.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCustName.Location = new System.Drawing.Point(193, 85);
             this.txtCustName.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtCustName.MaxLength = 500;
             this.txtCustName.Name = "txtCustName";
-            this.txtCustName.Size = new System.Drawing.Size(320, 26);
+            this.txtCustName.Size = new System.Drawing.Size(320, 30);
             this.txtCustName.TabIndex = 13;
             // 
             // label4
             // 
             this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.Location = new System.Drawing.Point(13, 219);
             this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(75, 20);
+            this.label4.Size = new System.Drawing.Size(75, 23);
             this.label4.TabIndex = 12;
             this.label4.Text = "Address";
             // 
             // label3
             // 
             this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.Location = new System.Drawing.Point(13, 153);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(142, 20);
+            this.label3.Size = new System.Drawing.Size(141, 23);
             this.label3.TabIndex = 11;
             this.label3.Text = "Customer Phone";
             // 
             // label2
             // 
             this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.Location = new System.Drawing.Point(13, 85);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(137, 20);
+            this.label2.Size = new System.Drawing.Size(138, 23);
             this.label2.TabIndex = 10;
             this.label2.Text = "Customer Name";
             // 
             // btnSave
             // 
+            this.btnSave.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSave.Location = new System.Drawing.Point(31, 396);
             this.btnSave.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnSave.Name = "btnSave";
@@ -117,10 +121,11 @@
             // label1
             // 
             this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(13, 20);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(169, 20);
+            this.label1.Size = new System.Drawing.Size(170, 23);
             this.label1.TabIndex = 16;
             this.label1.Text = "Old Customer Name";
             // 
@@ -128,12 +133,13 @@
             // 
             this.ddlOld.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
             this.ddlOld.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.ddlOld.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ddlOld.BackColor = System.Drawing.SystemColors.ScrollBar;
+            this.ddlOld.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ddlOld.FormattingEnabled = true;
             this.ddlOld.Location = new System.Drawing.Point(193, 17);
             this.ddlOld.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.ddlOld.Name = "ddlOld";
-            this.ddlOld.Size = new System.Drawing.Size(320, 28);
+            this.ddlOld.Size = new System.Drawing.Size(320, 31);
             this.ddlOld.TabIndex = 17;
             this.ddlOld.DropDown += new System.EventHandler(this.ddlOld_DropDown);
             this.ddlOld.SelectedIndexChanged += new System.EventHandler(this.ddlOld_SelectedIndexChanged);
@@ -141,15 +147,17 @@
             // 
             // txtCustNo
             // 
+            this.txtCustNo.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCustNo.Location = new System.Drawing.Point(318, 349);
             this.txtCustNo.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtCustNo.Name = "txtCustNo";
-            this.txtCustNo.Size = new System.Drawing.Size(164, 26);
+            this.txtCustNo.Size = new System.Drawing.Size(164, 30);
             this.txtCustNo.TabIndex = 18;
             this.txtCustNo.Visible = false;
             // 
             // btnDelete
             // 
+            this.btnDelete.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDelete.Location = new System.Drawing.Point(209, 396);
             this.btnDelete.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnDelete.Name = "btnDelete";
@@ -161,6 +169,7 @@
             // 
             // btnClose
             // 
+            this.btnClose.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClose.Location = new System.Drawing.Point(386, 396);
             this.btnClose.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnClose.Name = "btnClose";

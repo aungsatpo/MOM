@@ -61,18 +61,18 @@ namespace MOM
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.Font = new System.Drawing.Font("Zawgyi-One", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label8.Location = new System.Drawing.Point(19, 35);
             this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(130, 20);
+            this.label8.Size = new System.Drawing.Size(81, 26);
             this.label8.TabIndex = 28;
-            this.label8.Text = "Collected From";
+            this.label8.Text = "ေ႐ြးခ်ိန္ မွ";
             // 
             // dtpFrom
             // 
             this.dtpFrom.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtpFrom.Location = new System.Drawing.Point(159, 35);
+            this.dtpFrom.Location = new System.Drawing.Point(161, 35);
             this.dtpFrom.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.dtpFrom.MinDate = new System.DateTime(1900, 1, 1, 0, 0, 0, 0);
             this.dtpFrom.Name = "dtpFrom";
@@ -81,7 +81,7 @@ namespace MOM
             // 
             // btnSearch
             // 
-            this.btnSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSearch.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSearch.Location = new System.Drawing.Point(497, 35);
             this.btnSearch.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnSearch.Name = "btnSearch";
@@ -93,7 +93,7 @@ namespace MOM
             // 
             // btnClose
             // 
-            this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClose.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClose.Location = new System.Drawing.Point(209, 433);
             this.btnClose.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnClose.Name = "btnClose";
@@ -106,7 +106,7 @@ namespace MOM
             // dtpTo
             // 
             this.dtpTo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtpTo.Location = new System.Drawing.Point(159, 71);
+            this.dtpTo.Location = new System.Drawing.Point(161, 71);
             this.dtpTo.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.dtpTo.MinDate = new System.DateTime(1900, 1, 1, 0, 0, 0, 0);
             this.dtpTo.Name = "dtpTo";
@@ -116,13 +116,13 @@ namespace MOM
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Font = new System.Drawing.Font("Zawgyi-One", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(19, 74);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(109, 20);
+            this.label1.Size = new System.Drawing.Size(88, 26);
             this.label1.TabIndex = 39;
-            this.label1.Text = "Collected To";
+            this.label1.Text = "ေ႐ြးခ်ိန္ သို႔";
             // 
             // groupBox3
             // 
@@ -131,6 +131,7 @@ namespace MOM
             this.groupBox3.Controls.Add(this.dtpFrom);
             this.groupBox3.Controls.Add(this.label1);
             this.groupBox3.Controls.Add(this.btnSearch);
+            this.groupBox3.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox3.Location = new System.Drawing.Point(12, 160);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(686, 114);
@@ -143,6 +144,7 @@ namespace MOM
             this.groupBox1.Controls.Add(this.ddlYear);
             this.groupBox1.Controls.Add(this.label2);
             this.groupBox1.Controls.Add(this.btnMonthly);
+            this.groupBox1.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox1.Location = new System.Drawing.Point(12, 301);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(444, 114);
@@ -176,29 +178,30 @@ namespace MOM
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.Location = new System.Drawing.Point(22, 55);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(47, 20);
+            this.label2.Size = new System.Drawing.Size(44, 23);
             this.label2.TabIndex = 28;
             this.label2.Text = "Year";
             // 
             // btnMonthly
             // 
-            this.btnMonthly.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnMonthly.Font = new System.Drawing.Font("Zawgyi-One", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnMonthly.Location = new System.Drawing.Point(266, 35);
             this.btnMonthly.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnMonthly.Name = "btnMonthly";
             this.btnMonthly.Size = new System.Drawing.Size(160, 60);
             this.btnMonthly.TabIndex = 33;
-            this.btnMonthly.Text = "Monthly Report";
+            this.btnMonthly.Text = "လခ်ဳပ္";
             this.btnMonthly.UseVisualStyleBackColor = true;
             this.btnMonthly.Click += new System.EventHandler(this.btnMonthly_Click);
             // 
             // groupBox2
             // 
             this.groupBox2.Controls.Add(this.btnYearly);
+            this.groupBox2.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox2.Location = new System.Drawing.Point(495, 301);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(307, 114);
@@ -208,13 +211,13 @@ namespace MOM
             // 
             // btnYearly
             // 
-            this.btnYearly.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnYearly.Font = new System.Drawing.Font("Zawgyi-One", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnYearly.Location = new System.Drawing.Point(83, 35);
             this.btnYearly.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnYearly.Name = "btnYearly";
             this.btnYearly.Size = new System.Drawing.Size(160, 60);
             this.btnYearly.TabIndex = 33;
-            this.btnYearly.Text = "Yearly Report";
+            this.btnYearly.Text = "ႏွစ္ခ်ဳပ္​";
             this.btnYearly.UseVisualStyleBackColor = true;
             this.btnYearly.Click += new System.EventHandler(this.btnYearly_Click);
             // 
@@ -230,34 +233,35 @@ namespace MOM
             // 
             this.groupBox4.Controls.Add(this.btnUnpaid);
             this.groupBox4.Controls.Add(this.btnPending);
+            this.groupBox4.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox4.Location = new System.Drawing.Point(12, 12);
             this.groupBox4.Name = "groupBox4";
             this.groupBox4.Size = new System.Drawing.Size(595, 114);
             this.groupBox4.TabIndex = 44;
             this.groupBox4.TabStop = false;
-            this.groupBox4.Text = "Uncollected Reports";
+            this.groupBox4.Text = "Loans";
             // 
             // btnUnpaid
             // 
-            this.btnUnpaid.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnUnpaid.Font = new System.Drawing.Font("Zawgyi-One", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnUnpaid.Location = new System.Drawing.Point(296, 35);
             this.btnUnpaid.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnUnpaid.Name = "btnUnpaid";
             this.btnUnpaid.Size = new System.Drawing.Size(160, 60);
             this.btnUnpaid.TabIndex = 34;
-            this.btnUnpaid.Text = "Unpaid Report";
+            this.btnUnpaid.Text = "အေ႐ြးဆုံး စာရင္း";
             this.btnUnpaid.UseVisualStyleBackColor = true;
             this.btnUnpaid.Click += new System.EventHandler(this.btnUnpaid_Click);
             // 
             // btnPending
             // 
-            this.btnPending.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPending.Font = new System.Drawing.Font("Zawgyi-One", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPending.Location = new System.Drawing.Point(83, 35);
             this.btnPending.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnPending.Name = "btnPending";
-            this.btnPending.Size = new System.Drawing.Size(160, 60);
+            this.btnPending.Size = new System.Drawing.Size(195, 60);
             this.btnPending.TabIndex = 33;
-            this.btnPending.Text = "Pending Collection Report";
+            this.btnPending.Text = "မေ႐ြးေသးေသာ စာရင္း";
             this.btnPending.UseVisualStyleBackColor = true;
             this.btnPending.Click += new System.EventHandler(this.btnPending_Click);
             // 

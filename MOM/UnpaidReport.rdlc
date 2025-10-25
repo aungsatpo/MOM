@@ -476,7 +476,7 @@
                             <TextRun>
                               <Value>=Fields!LOAN_AMOUNT.Value</Value>
                               <Style>
-                                <Format>#,0.00</Format>
+                                <Format>=Switch(Fields!LOAN_AMOUNT.Value&gt;=100000,"##\,##\,##0",Fields!LOAN_AMOUNT.Value&gt;=1000,"##\,##0")</Format>
                               </Style>
                             </TextRun>
                           </TextRuns>
@@ -711,7 +711,7 @@
                               <Value>=Sum(Fields!LOAN_AMOUNT.Value)</Value>
                               <Style>
                                 <FontWeight>Bold</FontWeight>
-                                <Format>#,0.00</Format>
+                                <Format>=Switch(Sum(Fields!LOAN_AMOUNT.Value)&gt;=100000,"##\,##\,##0",Sum(Fields!LOAN_AMOUNT.Value)&gt;=1000,"##\,##0")</Format>
                                 <Color>Blue</Color>
                               </Style>
                             </TextRun>
@@ -766,7 +766,7 @@
         <KeepTogether>true</KeepTogether>
         <DataSetName>DataSet1</DataSetName>
         <Height>1.82646cm</Height>
-        <Width>26.11186cm</Width>
+        <Width>26.11189cm</Width>
         <Style>
           <Border>
             <Style>None</Style>
@@ -777,7 +777,7 @@
     <Height>2in</Height>
     <Style />
   </Body>
-  <Width>10.28026in</Width>
+  <Width>10.28027in</Width>
   <Page>
     <PageHeight>29.7cm</PageHeight>
     <PageWidth>21cm</PageWidth>
